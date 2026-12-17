@@ -38,12 +38,14 @@
     header {
       background: #000000;
       color: #ffffff;
-      padding: 20px 0;
+      height: 165px;
+      padding: 0;
       border-bottom: 5px solid var(--red);
     }
 
     .header-inner {
       width: 100%;
+      height: 100%;
       margin: 0;
       display: flex;
       align-items: center;
@@ -54,11 +56,12 @@
       display: flex;
       align-items: center;
       gap: 25px;
+      height: 100%;
     }
 
     .brandmark {
       width: 220px;
-      height: 130px;
+      height: 100%;
       flex: 0 0 220px;
       display: flex;
       align-items: center;
@@ -233,20 +236,23 @@
 
     @media (max-width: 700px) {
       header {
-        padding: 16px 0;
+        height: 125px;
+        padding: 0;
       }
 
       .header-inner {
         width: 100%;
+        height: 100%;
       }
 
       .brand {
         gap: 15px;
+        height: 100%;
       }
 
       .brandmark {
         width: 145px;
-        height: 95px;
+        height: 100%;
         flex-basis: 145px;
       }
 
@@ -306,7 +312,6 @@
 
       .brandmark {
         width: 115px;
-        height: 80px;
         flex-basis: 115px;
       }
 
@@ -329,6 +334,7 @@
     <div class="header-inner">
 
       <div class="brand">
+
         <div class="brandmark">
           <img
             src="./HSG logo.png"
@@ -340,8 +346,8 @@
           HOMESTAR GROUP
           <span>Employee resources</span>
         </div>
-      </div>
 
+      </div>
     </div>
   </header>
 
