@@ -38,17 +38,16 @@
     header {
       background: #000000;
       color: #ffffff;
-      padding: 28px 45px;
+      padding: 20px 0;
       border-bottom: 5px solid var(--red);
     }
 
     .header-inner {
-      max-width: 1200px;
-      margin: 0 auto;
+      width: 100%;
+      margin: 0;
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 25px;
+      justify-content: flex-start;
     }
 
     .brand {
@@ -58,9 +57,9 @@
     }
 
     .brandmark {
-      width: 200px;
-      height: 125px;
-      flex: 0 0 200px;
+      width: 220px;
+      height: 130px;
+      flex: 0 0 220px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -71,6 +70,7 @@
       width: 100%;
       height: 100%;
       object-fit: contain;
+      object-position: left center;
     }
 
     .brandname {
@@ -88,14 +88,6 @@
       font-weight: 400;
       letter-spacing: 0.5px;
       margin-top: 7px;
-    }
-
-    .header-label {
-      color: #ffffff;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 2px;
-      text-align: right;
     }
 
     /* MAIN CONTENT */
@@ -241,12 +233,11 @@
 
     @media (max-width: 700px) {
       header {
-        padding: 20px 18px;
+        padding: 16px 0;
       }
 
       .header-inner {
-        flex-direction: column;
-        align-items: flex-start;
+        width: 100%;
       }
 
       .brand {
@@ -254,22 +245,18 @@
       }
 
       .brandmark {
-        width: 125px;
-        height: 90px;
-        flex-basis: 125px;
+        width: 145px;
+        height: 95px;
+        flex-basis: 145px;
       }
 
       .brandname {
         font-size: 20px;
+        letter-spacing: 0.5px;
       }
 
       .brandname span {
         font-size: 13px;
-      }
-
-      .header-label {
-        text-align: left;
-        font-size: 10px;
       }
 
       main {
@@ -311,6 +298,26 @@
         text-align: left;
       }
     }
+
+    @media (max-width: 380px) {
+      .brand {
+        gap: 10px;
+      }
+
+      .brandmark {
+        width: 115px;
+        height: 80px;
+        flex-basis: 115px;
+      }
+
+      .brandname {
+        font-size: 17px;
+      }
+
+      .brandname span {
+        font-size: 12px;
+      }
+    }
   </style>
 </head>
 
@@ -330,11 +337,14 @@
         </div>
 
         <div class="brandname">
+          HOMESTAR GROUP
           <span>Employee resources</span>
         </div>
       </div>
 
-     
+    </div>
+  </header>
+
   <!-- MAIN CONTENT -->
 
   <main>
@@ -442,6 +452,7 @@
             homestar@homestarinc.ca
           </a>
         </div>
+
         <div>Internal team resource</div>
       </div>
 
