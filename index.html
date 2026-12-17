@@ -1,42 +1,454 @@
+
 <!doctype html>
-<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-<meta http-equiv="Pragma" content="no-cache">
-<meta http-equiv="Expires" content="0">
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#c62828">
 <meta name="description" content="Homestar Group employee field and office resources.">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
 <title>Homestar Group | Field Hub</title>
+
 <style>
-:root{--red:#c62828;--red-dark:#991f24;--red-soft:#fff0f0;--ink:#24272b;--muted:#68717b;--paper:#f5f5f5;--white:#fff;--line:#e3e3e3;--shadow:0 8px 24px rgba(120,25,30,.10)}
-*{box-sizing:border-box}html{min-height:100%;background:var(--paper)}body{margin:0;min-height:100vh;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
-.topbar{height:7px;background:var(--red)}header{background:linear-gradient(120deg,var(--red-dark),var(--red));color:white;padding:28px 22px 34px;position:relative;overflow:hidden}header:after{content:"";position:absolute;width:260px;height:260px;border:1px solid rgba(255,255,255,.09);border-radius:50%;right:-85px;top:-145px;box-shadow:0 0 0 28px rgba(255,255,255,.025),0 0 0 58px rgba(255,255,255,.02)}.head,main{width:min(100% - 36px,900px);margin:auto}.brand{display:flex;align-items:center;gap:11px}.brandmark{width:39px;height:39px;border:2px solid rgba(255,255,255,.9);border-radius:10px;display:grid;place-items:center;font-weight:900;font-size:19px;letter-spacing:-1px;position:relative}.brandmark:after{content:"";position:absolute;width:8px;height:8px;background:#fff;border-radius:50%;right:-4px;top:-4px;border:2px solid var(--red-dark)}.brandname{font-size:13px;font-weight:800;letter-spacing:2px;text-transform:uppercase}.brandname span{display:block;font-size:9px;letter-spacing:2.4px;font-weight:600;opacity:.72;margin-top:3px}h1{font-size:clamp(29px,6vw,40px);line-height:1.1;letter-spacing:-1px;margin:25px 0 8px;font-weight:750}.tagline{margin:0;color:#d5e0e9;font-size:15px;line-height:1.5}.header-label{display:inline-flex;align-items:center;gap:8px;margin-top:20px;color:#fff;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.17);border-radius:30px;padding:7px 12px;font-size:11px;font-weight:700;letter-spacing:.7px;text-transform:uppercase}.header-label i{display:block;width:7px;height:7px;background:#8fd0a5;border-radius:50%}
-main{padding:28px 0 36px}.welcome{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:22px}.welcome h2{font-size:18px;margin:0 0 5px;color:var(--red-dark)}.welcome p{font-size:13px;color:var(--muted);margin:0}.date-label{font-size:11px;color:var(--muted);font-weight:700;letter-spacing:.7px;text-transform:uppercase;white-space:nowrap}.section{margin:26px 0}.section-heading{display:flex;align-items:center;gap:10px;margin:0 0 12px;color:var(--red-dark);font-size:12px;letter-spacing:1.4px;text-transform:uppercase;font-weight:800}.section-heading:after{content:"";height:1px;background:var(--line);flex:1}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.tile{display:flex;align-items:center;gap:14px;min-height:94px;padding:16px;background:var(--white);border:1px solid var(--line);border-radius:13px;text-decoration:none;color:inherit;box-shadow:0 2px 6px rgba(80,20,20,.04);transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease}.tile:active{transform:scale(.985);border-color:#e3a4a4}.tile:hover{box-shadow:var(--shadow);border-color:#e3b3b3}.tile-icon{width:46px;height:46px;flex:0 0 46px;display:grid;place-items:center;border-radius:12px;background:#edf2f6;color:var(--red)}.tile-icon svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.tile.primary .tile-icon{background:#fde6e6;color:var(--red-dark)}.tile-copy{min-width:0}.tile-title{display:block;color:var(--red-dark);font-size:15px;font-weight:750;line-height:1.25}.tile-sub{display:block;margin-top:5px;color:var(--muted);font-size:12px;line-height:1.35}.chevron{margin-left:auto;color:#a4a4a4;font-size:22px;font-weight:300;padding-left:4px}.tile.primary{border-left:4px solid var(--red);padding-left:13px}.footer{border-top:1px solid var(--line);padding:18px 0 0;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:11px}.footer strong{color:var(--red-dark);letter-spacing:.7px}.footer a{color:var(--red);font-weight:700;text-decoration:none}
-@media(max-width:560px){header{padding:24px 0 29px}.head,main{width:calc(100% - 30px)}h1{margin-top:22px}.welcome{align-items:flex-start;flex-direction:column;gap:5px}.grid{grid-template-columns:1fr;gap:10px}.tile{min-height:82px;padding:13px}.tile-icon{width:43px;height:43px;flex-basis:43px}.section{margin:23px 0}.footer{padding-bottom:calc(12px + env(safe-area-inset-bottom))}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+:root{
+  --red:#c62828;
+  --red-dark:#991f24;
+  --red-soft:#fff0f0;
+  --ink:#24272b;
+  --muted:#68717b;
+  --paper:#f5f5f5;
+  --white:#fff;
+  --line:#e3e3e3;
+  --shadow:0 8px 24px rgba(120,25,30,.10)
+}
+
+*{box-sizing:border-box}
+html{min-height:100%;background:var(--paper)}
+
+body{
+  margin:0;
+  min-height:100vh;
+  font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+  color:var(--ink);
+  background:var(--paper);
+  -webkit-font-smoothing:antialiased
+}
+
+.topbar{height:7px;background:var(--red)}
+
+header{
+  background:linear-gradient(120deg,var(--red-dark),var(--red));
+  color:white;
+  padding:28px 22px 34px;
+  position:relative;
+  overflow:hidden
+}
+
+header:after{
+  content:"";
+  position:absolute;
+  width:260px;
+  height:260px;
+  border:1px solid rgba(255,255,255,.09);
+  border-radius:50%;
+  right:-85px;
+  top:-145px;
+  box-shadow:0 0 0 28px rgba(255,255,255,.025),0 0 0 58px rgba(255,255,255,.02)
+}
+
+.head,main{
+  width:min(100% - 36px,900px);
+  margin:auto
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:11px
+}
+
+/* HOMESTAR LOGO IMAGE */
+.brandmark{
+  width:150px;
+  height:55px;
+  display:flex;
+  align-items:center;
+  justify-content:flex-start;
+  flex-shrink:0;
+  position:relative
+}
+
+.brandmark img{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  object-position:left center
+}
+
+.brandname{
+  font-size:13px;
+  font-weight:800;
+  letter-spacing:2px;
+  text-transform:uppercase
+}
+
+.brandname span{
+  display:block;
+  font-size:9px;
+  letter-spacing:2.4px;
+  font-weight:600;
+  opacity:.72;
+  margin-top:3px
+}
+
+h1{
+  font-size:clamp(29px,6vw,40px);
+  line-height:1.1;
+  letter-spacing:-1px;
+  margin:25px 0 8px;
+  font-weight:750
+}
+
+.tagline{
+  margin:0;
+  color:#fff;
+  opacity:.85;
+  font-size:15px;
+  line-height:1.5
+}
+
+.header-label{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  margin-top:20px;
+  color:#fff;
+  background:rgba(255,255,255,.1);
+  border:1px solid rgba(255,255,255,.17);
+  border-radius:30px;
+  padding:7px 12px;
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.7px;
+  text-transform:uppercase
+}
+
+.header-label i{
+  display:block;
+  width:7px;
+  height:7px;
+  background:#8fd0a5;
+  border-radius:50%
+}
+
+main{padding:28px 0 36px}
+
+.welcome{
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:16px;
+  margin-bottom:22px
+}
+
+.welcome h2{
+  font-size:18px;
+  margin:0 0 5px;
+  color:var(--red-dark)
+}
+
+.welcome p{
+  font-size:13px;
+  color:var(--muted);
+  margin:0
+}
+
+.date-label{
+  font-size:11px;
+  color:var(--muted);
+  font-weight:700;
+  letter-spacing:.7px;
+  text-transform:uppercase;
+  white-space:nowrap
+}
+
+.section{margin:26px 0}
+
+.section-heading{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin:0 0 12px;
+  color:var(--red-dark);
+  font-size:12px;
+  letter-spacing:1.4px;
+  text-transform:uppercase;
+  font-weight:800
+}
+
+.section-heading:after{
+  content:"";
+  height:1px;
+  background:var(--line);
+  flex:1
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:13px
+}
+
+.tile{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  min-height:94px;
+  padding:16px;
+  background:var(--white);
+  border:1px solid var(--line);
+  border-radius:13px;
+  text-decoration:none;
+  color:inherit;
+  box-shadow:0 2px 6px rgba(80,20,20,.04);
+  transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease
+}
+
+.tile:active{
+  transform:scale(.985);
+  border-color:#e3a4a4
+}
+
+.tile:hover{
+  box-shadow:var(--shadow);
+  border-color:#e3b3b3
+}
+
+.tile-icon{
+  width:46px;
+  height:46px;
+  flex:0 0 46px;
+  display:grid;
+  place-items:center;
+  border-radius:12px;
+  background:#edf2f6;
+  color:var(--red)
+}
+
+.tile-icon svg{
+  width:23px;
+  height:23px;
+  stroke:currentColor;
+  fill:none;
+  stroke-width:1.8;
+  stroke-linecap:round;
+  stroke-linejoin:round
+}
+
+.tile.primary .tile-icon{
+  background:#fde6e6;
+  color:var(--red-dark)
+}
+
+.tile-copy{min-width:0}
+
+.tile-title{
+  display:block;
+  color:var(--red-dark);
+  font-size:15px;
+  font-weight:750;
+  line-height:1.25
+}
+
+.tile-sub{
+  display:block;
+  margin-top:5px;
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.35
+}
+
+.chevron{
+  margin-left:auto;
+  color:#a4a4a4;
+  font-size:22px;
+  font-weight:300;
+  padding-left:4px
+}
+
+.tile.primary{
+  border-left:4px solid var(--red);
+  padding-left:13px
+}
+
+.footer{
+  border-top:1px solid var(--line);
+  padding:18px 0 0;
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  flex-wrap:wrap;
+  color:var(--muted);
+  font-size:11px
+}
+
+.footer strong{
+  color:var(--red-dark);
+  letter-spacing:.7px
+}
+
+.footer a{
+  color:var(--red);
+  font-weight:700;
+  text-decoration:none
+}
+
+@media(max-width:560px){
+  header{padding:24px 0 29px}
+  .head,main{width:calc(100% - 30px)}
+  .brandmark{width:125px;height:48px}
+  h1{margin-top:22px}
+  .welcome{
+    align-items:flex-start;
+    flex-direction:column;
+    gap:5px
+  }
+  .grid{
+    grid-template-columns:1fr;
+    gap:10px
+  }
+  .tile{min-height:82px;padding:13px}
+  .tile-icon{
+    width:43px;
+    height:43px;
+    flex-basis:43px
+  }
+  .section{margin:23px 0}
+  .footer{padding-bottom:calc(12px + env(safe-area-inset-bottom))}
+}
+
+@media(prefers-reduced-motion:reduce){
+  *{transition:none!important}
+}
 </style>
 </head>
+
 <body>
 <div class="topbar"></div>
-<header><div class="head">
-  <div class="brand"><div class="brandmark" aria-hidden="true">H</div><div class="brandname">Homestar Group<span>Employee resources</span></div></div>
-  <h1>Field Hub</h1>
-  <p class="tagline">Your workday. Your tools. One place.</p>
-  <div class="header-label"><i></i> OFFICIAL TEAM RESOURCE</div>
-</div></header>
+
+<header>
+  <div class="head">
+
+    <div class="brand">
+      <div class="brandmark">
+        <img src="Homestar-Group-Red-and-White-PNG.png" alt="Homestar Group Logo">
+      </div>
+      <div class="brandname">
+        Homestar Group
+        <span>Employee resources</span>
+      </div>
+    </div>
+
+    <h1>Field Hub</h1>
+    <p class="tagline">Your workday. Your tools. One place.</p>
+
+    <div class="header-label">
+      <i></i> HOMESTAR TEAM RESOURCE
+    </div>
+
+  </div>
+</header>
+
 <main>
-  <div class="welcome"><div><h2>Welcome to Homestar Field Hub</h2><p>Choose a service below to get started.</p></div><div class="date-label">HOMESTAR GROUP · INTERNAL TOOLS</div></div>
-  <section class="section" aria-label="Field tools"><h3 class="section-heading">Field tools</h3><div class="grid">
-    <a class="tile primary" href="https://crews.sandboxerp.com/" target="_blank" rel="noopener"><span class="tile-icon"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><span class="tile-copy"><span class="tile-title">Crews &amp; Schedule</span><span class="tile-sub">Crew management · HammerTime</span></span><span class="chevron">›</span></a>
-    <a class="tile" href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=1fP6u4_WPkmZeqBAdAbevdf7YeGJ-G9GuKROwtiwhJlURDZCUTREUkk4U1pLNTlCR1JaMVA3MENZQS4u" target="_blank" rel="noopener"><span class="tile-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="tile-copy"><span class="tile-title">FLHA</span><span class="tile-sub">Field Level Hazard Assessment</span></span><span class="chevron">›</span></a>
-    <a class="tile" href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=1fP6u4_WPkmZeqBAdAbevdf7YeGJ-G9GuKROwtiwhJlUQ1pKRUlROVo1Q0FaWUJJQjZCMlY1NFRDVC4u" target="_blank" rel="noopener"><span class="tile-icon"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h8"/></svg></span><span class="tile-copy"><span class="tile-title">Change Order</span><span class="tile-sub">Submit a change order request</span></span><span class="chevron">›</span></a>
-  </div></section>
-  <section class="section" aria-label="Company resources"><h3 class="section-heading">Company resources</h3><div class="grid">
-    <a class="tile" href="https://homestarnb.sharepoint.com/sites/HomestarGroup" target="_blank" rel="noopener"><span class="tile-icon"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6M9 9h.01M15 9h.01"/></svg></span><span class="tile-copy"><span class="tile-title">Employee Portal</span><span class="tile-sub">Company information &amp; resources</span></span><span class="chevron">›</span></a>
-  </div></section>
-  <footer class="footer"><strong>HOMESTAR GROUP</strong><span>Need help? <a href="mailto:homestar@homestarinc.ca">Contact the office</a></span><span>Internal team resource</span></footer>
+
+  <div class="welcome">
+    <div>
+      <h2>Welcome to Homestar Field Hub</h2>
+      <p>Choose a service below to get started.</p>
+    </div>
+    <div class="date-label">HOMESTAR GROUP · INTERNAL TOOLS</div>
+  </div>
+
+  <section class="section" aria-label="Field tools">
+    <h3 class="section-heading">Field tools</h3>
+
+    <div class="grid">
+
+      <a class="tile primary" href="https://crews.sandboxerp.com/" target="_blank" rel="noopener">
+        <span class="tile-icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+            <circle cx="9" cy="7" r="4"/>
+            <path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
+        </span>
+        <span class="tile-copy">
+          <span class="tile-title">Crews &amp; Schedule</span>
+          <span class="tile-sub">Crew management · HammerTime</span>
+        </span>
+        <span class="chevron">›</span>
+      </a>
+
+      <a class="tile" href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=1fP6u4_WPkmZeqBAdAbevdf7YeGJ-G9GuKROwtiwhJlURDZCUTREUkk4U1pLNTlCR1JaMVA3MENZQS4u" target="_blank" rel="noopener">
+        <span class="tile-icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>
+        </span>
+        <span class="tile-copy">
+          <span class="tile-title">FLHA</span>
+          <span class="tile-sub">Field Level Hazard Assessment</span>
+        </span>
+        <span class="chevron">›</span>
+      </a>
+
+      <a class="tile" href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=1fP6u4_WPkmZeqBAdAbevdf7YeGJ-G9GuKROwtiwhJlUQ1pKRUlROVo1Q0FaWUJJQjZCMlY1NFRDVC4u" target="_blank" rel="noopener">
+        <span class="tile-icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/>
+            <path d="M14 2v6h6M8 13h8M8 17h8"/>
+          </svg>
+        </span>
+        <span class="tile-copy">
+          <span class="tile-title">Change Order</span>
+          <span class="tile-sub">Submit a change order request</span>
+        </span>
+        <span class="chevron">›</span>
+      </a>
+
+    </div>
+  </section>
+
+  <section class="section" aria-label="Company resources">
+    <h3 class="section-heading">Company resources</h3>
+
+    <div class="grid">
+
+      <a class="tile" href="https://homestarnb.sharepoint.com/sites/HomestarGroup" target="_blank" rel="noopener">
+        <span class="tile-icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6M9 9h.01M15 9h.01"/>
+          </svg>
+        </span>
+        <span class="tile-copy">
+          <span class="tile-title">Employee Portal</span>
+          <span class="tile-sub">Company information &amp; resources</span>
+        </span>
+        <span class="chevron">›</span>
+      </a>
+
+    </div>
+  </section>
+
+  <footer class="footer">
+    <strong>HOMESTAR GROUP</strong>
+    <span>Need help? <a href="mailto:homestar@homestarinc.ca">Contact the office</a></span>
+    <span>Internal team resource</span>
+  </footer>
+
 </main>
 </body>
 </html>
