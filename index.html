@@ -36,7 +36,9 @@
       display: flex;
       align-items: center;
       height: 160px;
-      padding-right: 20px;
+      flex-direction: row-reverse;
+      justify-content: space-between;
+      padding-left: 28px;
     }
 
     .brandmark {
@@ -46,7 +48,7 @@
       overflow: hidden;
       display: flex;
       align-items: center;
-      justify-content: flex-start;
+      justify-content: flex-end;
     }
 
     .brandmark img {
@@ -54,14 +56,11 @@
       width: 100%;
       height: 100%;
       object-fit: contain;
-      object-position: left center;
-      transform: scale(1.25);
-      transform-origin: left center;
+      object-position: right center;
     }
 
     .brandname {
-      margin-left: 48px;
-      padding-left: 28px;
+      padding-left: 20px;
       border-left: 2px solid var(--red);
       font-size: 26px;
       font-weight: 800;
@@ -214,11 +213,10 @@
     footer a:hover { text-decoration: underline; }
 
     @media (max-width: 700px) {
-      .brand { height: 120px; padding-right: 12px; }
+      .brand { height: 120px; padding-left: 16px; }
       .brandmark { width: 130px; height: 120px; flex-basis: 130px; }
       .brandname {
-        margin-left: 26px;
-        padding-left: 15px;
+        padding-left: 12px;
         font-size: 17px;
         letter-spacing: 1px;
       }
@@ -232,7 +230,7 @@
 
     @media (max-width: 380px) {
       .brandmark { width: 100px; flex-basis: 100px; }
-      .brandname { margin-left: 20px; padding-left: 11px; font-size: 15px; }
+      .brandname { padding-left: 10px; font-size: 15px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
