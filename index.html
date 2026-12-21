@@ -204,36 +204,6 @@
       letter-spacing: 1px;
     }
 
-    /* TIME-OFF REQUEST SECTION */
-
-    .timeoff-section {
-      margin-top: 55px;
-    }
-
-    .timeoff-heading {
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: 2px;
-      color: var(--red);
-      margin-bottom: 18px;
-    }
-
-    .timeoff-container {
-      background: var(--white);
-      border: 1px solid #e5e5e5;
-      border-radius: 14px;
-      padding: 20px;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
-    }
-
-    .timeoff-container iframe {
-      display: block;
-      width: 100%;
-      height: 950px;
-      border: none;
-      border-radius: 8px;
-    }
-
     footer {
       background: var(--black);
       color: var(--white);
@@ -310,12 +280,6 @@
         height: 52px;
         flex-basis: 52px;
       }
-
-      .timeoff-section { margin-top: 38px; }
-
-      .timeoff-container { padding: 8px; }
-
-      .timeoff-container iframe { height: 1100px; }
     }
 
     @media (max-width: 380px) {
@@ -357,8 +321,6 @@
       <h1>Field Hub</h1>
       <p>Your workday. Your tools. One place.</p>
     </section>
-
-    <!-- QUICK ACCESS -->
 
     <section>
       <div class="section-label">QUICK ACCESS</div>
@@ -432,28 +394,21 @@
           </div>
         </a>
 
-      </div>
-    </section>
-
-    <!-- TIME-OFF REQUEST FORM -->
-
-    <section class="timeoff-section">
-
-      <div class="timeoff-heading">
-        TIME-OFF REQUEST
-      </div>
-
-      <div class="timeoff-container">
-
-        <iframe
-          src="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=1fP6u4_WPkmZeqBAdAbevdf7YeGJ-G9GuKROwtiwhJlUQTFQN1VTVU5LR04xUzU2SjhPVzhUV1hGWS4u&embed=true"
-          title="Homestar Time-Off Request Form"
-          loading="lazy"
-          allowfullscreen>
-        </iframe>
+        <a class="card" href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=1fP6u4_WPkmZeqBAdAbevdf7YeGJ-G9GuKROwtiwhJlUQTFQN1VTVU5LR04xUzU2SjhPVzhUV1hGWS4u" target="_blank" rel="noopener noreferrer">
+          <div class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <rect x="3" y="5" width="18" height="16" rx="2"/>
+              <path d="M16 3v4M8 3v4M3 10h18M8 14h3M8 17h7"/>
+            </svg>
+          </div>
+          <div class="card-text">
+            <h2>Time-Off Request</h2>
+            <p>Submit a time-off request for manager approval</p>
+            <span class="card-arrow">OPEN RESOURCE →</span>
+          </div>
+        </a>
 
       </div>
-
     </section>
 
   </main>
