@@ -16,286 +16,177 @@
       --white: #fff;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * {
+      box-sizing: border-box;
+    }
 
     body {
+      margin: 0;
       font-family: Arial, Helvetica, sans-serif;
       background: var(--light-gray);
       color: var(--dark);
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
     }
 
     header {
       background: var(--black);
       color: var(--white);
+      padding: 20px 30px;
       border-bottom: 5px solid var(--red);
     }
 
-    .brand {
+    .header-content {
+      max-width: 1100px;
+      margin: auto;
       display: flex;
       align-items: center;
-      height: 160px;
-      flex-direction: row-reverse;
-      justify-content: space-between;
-      padding-left: 28px;
+      gap: 18px;
     }
 
-    .brandmark {
-      width: 320px;
-      height: 160px;
-      flex: 0 1 320px;
-      padding: 14px 16px 14px 0;
-      min-width: 0;
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-    }
-
-    .brandmark img {
-      display: block;
-      width: 100%;
-      height: 100%;
+    .logo {
+      width: 75px;
+      height: auto;
       object-fit: contain;
-      object-position: right center;
     }
 
-    .brandname {
-      margin-left: 230px;
-      padding-left: 28px;
-      border-left: 2px solid var(--red);
-      font-size: 26px;
-      font-weight: 800;
-      letter-spacing: 3px;
-      line-height: 1.3;
+    .brand-name {
+      font-size: 23px;
+      font-weight: bold;
+      letter-spacing: 1px;
     }
 
-    .brandname span {
-      display: block;
+    .brand-subtitle {
+      color: #ccc;
       font-size: 13px;
-      font-weight: 400;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: #bbb;
-      margin-top: 7px;
+      margin-top: 5px;
     }
 
     main {
-      width: 100%;
-      max-width: 1150px;
-      margin: 0 auto;
-      padding: 55px 25px 70px;
-      flex: 1;
+      max-width: 1100px;
+      margin: 45px auto;
+      padding: 0 25px;
     }
 
-    .intro { margin-bottom: 42px; }
+    .page-heading {
+      margin-bottom: 30px;
+    }
 
-    .intro h1 {
-      font-size: 38px;
-      font-weight: 800;
+    .page-heading h1 {
+      margin: 0 0 8px;
+      font-size: 30px;
       color: var(--black);
-      letter-spacing: -0.5px;
     }
 
-    .intro h1::after {
-      content: "";
-      display: block;
-      width: 54px;
-      height: 4px;
-      background: var(--red);
-      border-radius: 2px;
-      margin: 14px 0 16px;
-    }
-
-    .intro p {
-      font-size: 17px;
+    .page-heading p {
+      margin: 0;
       color: var(--gray);
-      line-height: 1.6;
+      font-size: 16px;
     }
 
-    .section-label {
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: 2px;
-      color: var(--red);
+    .section-heading {
+      font-size: 19px;
       margin-bottom: 18px;
+      font-weight: bold;
     }
 
-    .cards {
+    .quick-access {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 20px;
+      gap: 18px;
     }
 
-    .card {
+    .tile {
       display: flex;
       align-items: center;
-      gap: 20px;
-      min-height: 140px;
-      padding: 25px;
+      gap: 18px;
       background: var(--white);
-      border: 1px solid #e5e5e5;
-      border-radius: 14px;
+      padding: 23px;
+      border-radius: 10px;
       text-decoration: none;
       color: var(--dark);
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
-      transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+      border: 1px solid #e5e5e5;
+      box-shadow: 0 2px 7px rgba(0,0,0,0.05);
+      transition: transform 0.2s, box-shadow 0.2s;
+      min-height: 112px;
     }
 
-    .card:hover,
-    .card:focus-visible {
+    .tile:hover {
       transform: translateY(-3px);
-      border-color: var(--red);
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.10);
-      outline: none;
+      box-shadow: 0 5px 14px rgba(0,0,0,0.12);
     }
 
-    .card-icon {
-      width: 62px;
-      height: 62px;
-      flex: 0 0 62px;
-      border-radius: 14px;
-      background: #fcebeb;
-      color: var(--red);
+    .tile-icon {
+      width: 48px;
+      height: 48px;
+      flex-shrink: 0;
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: background .2s ease, color .2s ease;
+      background: #fceaea;
+      border-radius: 10px;
+      color: var(--red);
     }
 
-    .card:hover .card-icon,
-    .card:focus-visible .card-icon {
-      background: var(--red);
-      color: var(--white);
-    }
-
-    .card-icon svg {
-      width: 31px;
-      height: 31px;
-      fill: none;
+    .tile-icon svg {
+      width: 25px;
+      height: 25px;
       stroke: currentColor;
+      fill: none;
       stroke-width: 1.8;
       stroke-linecap: round;
       stroke-linejoin: round;
     }
 
-    .card-text { min-width: 0; }
-
-    .card h2 {
-      font-size: 20px;
-      font-weight: 800;
-      margin-bottom: 6px;
-      color: var(--black);
+    .tile-content h3 {
+      margin: 0 0 6px;
+      font-size: 17px;
     }
 
-    .card p {
-      font-size: 14px;
+    .tile-content p {
+      margin: 0;
       color: var(--gray);
+      font-size: 13px;
       line-height: 1.5;
     }
 
-    .card-arrow {
-      display: inline-block;
-      margin-top: 12px;
+    .tile-content .extension {
       color: var(--red);
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 1px;
+      font-weight: bold;
+      margin-top: 4px;
     }
 
     footer {
-      background: var(--black);
-      color: var(--white);
-      padding: 28px 25px;
       text-align: center;
-      border-top: 4px solid var(--red);
-    }
-
-    .footer-title {
-      font-size: 15px;
-      font-weight: 800;
-      letter-spacing: 2px;
-      margin-bottom: 8px;
-    }
-
-    footer p {
+      padding: 25px 15px;
+      color: var(--gray);
       font-size: 12px;
-      color: #ccc;
-      line-height: 1.8;
+      margin-top: 50px;
     }
 
-    footer a {
-      color: var(--white);
-      text-decoration: none;
-    }
-
-    footer a:hover { text-decoration: underline; }
-
-    @media (min-width: 701px) and (max-width: 1100px) {
-      .brandname { margin-left: 32px; }
-    }
-
-    @media (max-width: 700px) {
-      .brand {
-        height: 120px;
-        padding-left: 16px;
+    @media (max-width: 650px) {
+      header {
+        padding: 18px;
       }
 
-      .brandmark {
-        width: 130px;
-        height: 120px;
-        flex-basis: 130px;
+      .logo {
+        width: 60px;
       }
 
-      .brandname {
-        margin-left: 10px;
-        padding-left: 15px;
-        font-size: 17px;
-        letter-spacing: 1px;
+      .brand-name {
+        font-size: 19px;
       }
 
-      .brandname span {
-        font-size: 10px;
-        letter-spacing: 1px;
+      main {
+        margin: 30px auto;
+        padding: 0 16px;
       }
 
-      main { padding: 38px 18px 50px; }
-
-      .intro h1 { font-size: 30px; }
-
-      .cards {
+      .quick-access {
         grid-template-columns: 1fr;
-        gap: 14px;
       }
 
-      .card {
-        min-height: 120px;
-        padding: 19px;
-        gap: 16px;
+      .page-heading h1 {
+        font-size: 26px;
       }
-
-      .card-icon {
-        width: 52px;
-        height: 52px;
-        flex-basis: 52px;
-      }
-    }
-
-    @media (max-width: 380px) {
-      .brandmark {
-        width: 100px;
-        flex-basis: 100px;
-      }
-
-      .brandname {
-        padding-left: 10px;
-        font-size: 15px;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .card, .card-icon { transition: none; }
     }
   </style>
 </head>
@@ -303,122 +194,143 @@
 <body>
 
   <header>
-    <div class="brand">
-      <div class="brandmark">
-        <img src="./HSG logo.png" alt="Homestar Group Logo">
-      </div>
+    <div class="header-content">
+      <img src="./HSG logo.png" alt="Homestar Group Logo" class="logo">
 
-      <div class="brandname">
-        HOMESTAR GROUP
-        <span>Employee resources</span>
+      <div>
+        <div class="brand-name">HOMESTAR GROUP</div>
+        <div class="brand-subtitle">Employee resources</div>
       </div>
     </div>
   </header>
 
   <main>
 
-    <section class="intro">
+    <div class="page-heading">
       <h1>Field Hub</h1>
       <p>Your workday. Your tools. One place.</p>
-    </section>
+    </div>
 
-    <section>
-      <div class="section-label">QUICK ACCESS</div>
+    <div class="section-heading">Quick Access</div>
 
-      <div class="cards">
+    <div class="quick-access">
 
-        <a class="card" href="https://crews.sandboxerp.com/" target="_blank" rel="noopener noreferrer">
-          <div class="card-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24">
-              <rect x="3" y="5" width="18" height="16" rx="2"/>
-              <path d="M3 10h18M8 3v4M16 3v4M8 15l2.5 2.5L16 13"/>
-            </svg>
-          </div>
-          <div class="card-text">
-            <h2>Crews &amp; Schedule</h2>
-            <p>Crew management · HammerTime</p>
-            <span class="card-arrow">OPEN RESOURCE →</span>
-          </div>
-        </a>
+      <!-- Crews & Schedule -->
+      <a class="tile" href="https://crews.sandboxerp.com/" target="_blank" rel="noopener">
+        <div class="tile-icon">
+          <svg viewBox="0 0 24 24">
+            <rect x="3" y="4" width="18" height="17" rx="2"/>
+            <path d="M16 2v4M8 2v4M3 10h18"/>
+            <path d="M8 14h3M8 17h3"/>
+          </svg>
+        </div>
+        <div class="tile-content">
+          <h3>Crews &amp; Schedule</h3>
+          <p>View crew schedules and project assignments.</p>
+        </div>
+      </a>
 
-        <a class="card" href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=1fP6u4_WPkmZeqBAdAbevdf7YeGJ-G9GuKROwtiwhJlURDZCUTREUkk4U1pLNTlCR1JaMVA3MENZQS4u" target="_blank" rel="noopener noreferrer">
-          <div class="card-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24">
-              <path d="M2 19h20M4 19v-3a8 8 0 0 1 16 0v3M10 8.3V5h4v3.3M10 8v5M14 8v5"/>
-            </svg>
-          </div>
-          <div class="card-text">
-            <h2>FLHA</h2>
-            <p>Field Level Hazard Assessment</p>
-            <span class="card-arrow">OPEN RESOURCE →</span>
-          </div>
-        </a>
+      <!-- FLHA -->
+      <a class="tile" href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=1fP6u4_WPkmZeqBAdAbevdf7YeGJ-G9GuKROwtiwhJlURDZCUTREUkk4U1pLNTlCR1JaMVA3MENZQS4u" target="_blank" rel="noopener">
+        <div class="tile-icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M9 5H5a2 2 0 0 0-2 2v13h18V7a2 2 0 0 0-2-2h-4"/>
+            <rect x="9" y="3" width="6" height="4" rx="1"/>
+            <path d="m8 13 2 2 5-5"/>
+          </svg>
+        </div>
+        <div class="tile-content">
+          <h3>FLHA</h3>
+          <p>Complete your Field Level Hazard Assessment.</p>
+        </div>
+      </a>
 
-        <a class="card" href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=1fP6u4_WPkmZeqBAdAbevdf7YeGJ-G9GuKROwtiwhJlUQ1pKRUlROVo1Q0FaWUJJQjZCMlY1NFRDVC4u" target="_blank" rel="noopener noreferrer">
-          <div class="card-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24">
-              <path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8.5 15l1-3 6-6M8.5 15l3-1 6-6M8 18h8"/>
-            </svg>
-          </div>
-          <div class="card-text">
-            <h2>Change Order</h2>
-            <p>Submit a change order request</p>
-            <span class="card-arrow">OPEN RESOURCE →</span>
-          </div>
-        </a>
+      <!-- Change Order -->
+      <a class="tile" href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=1fP6u4_WPkmZeqBAdAbevdf7YeGJ-G9GuKROwtiwhJlUQ1pKRUlROVo1Q0FaWUJJQjZCMlY1NFRDVC4u" target="_blank" rel="noopener">
+        <div class="tile-icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <path d="M14 2v6h6M8 13h8M8 17h8"/>
+          </svg>
+        </div>
+        <div class="tile-content">
+          <h3>Change Order</h3>
+          <p>Submit a change order request.</p>
+        </div>
+      </a>
 
-        <a class="card" href="https://homestarnb.sharepoint.com/sites/HomestarGroup" target="_blank" rel="noopener noreferrer">
-          <div class="card-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24">
-              <path d="M3 11l9-8 9 8M5 10v11h14V10M10 21v-6h4v6"/>
-            </svg>
-          </div>
-          <div class="card-text">
-            <h2>Employee Portal</h2>
-            <p>Company information &amp; resources</p>
-            <span class="card-arrow">OPEN RESOURCE →</span>
-          </div>
-        </a>
+      <!-- Employee Portal -->
+      <a class="tile" href="https://homestarnb.sharepoint.com/sites/HomestarGroup" target="_blank" rel="noopener">
+        <div class="tile-icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M3 21h18M5 21V7l7-4 7 4v14"/>
+            <path d="M9 21v-5h6v5M9 9h.01M15 9h.01M9 12h.01M15 12h.01"/>
+          </svg>
+        </div>
+        <div class="tile-content">
+          <h3>Employee Portal</h3>
+          <p>Access company information and employee resources.</p>
+        </div>
+      </a>
 
-        <a class="card" href="https://homestarnb.sharepoint.com/sites/HealthSafety" target="_blank" rel="noopener noreferrer">
-          <div class="card-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24">
-              <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/>
-              <path d="M12 8v8M8 12h8"/>
-            </svg>
-          </div>
-          <div class="card-text">
-            <h2>Health &amp; Safety Portal</h2>
-            <p>Health &amp; Safety information, documents &amp; resources</p>
-            <span class="card-arrow">OPEN RESOURCE →</span>
-          </div>
-        </a>
+      <!-- Health & Safety Portal -->
+      <a class="tile" href="https://homestarnb.sharepoint.com/sites/HealthSafety" target="_blank" rel="noopener">
+        <div class="tile-icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/>
+            <path d="M12 8v8M8 12h8"/>
+          </svg>
+        </div>
+        <div class="tile-content">
+          <h3>Health &amp; Safety Portal</h3>
+          <p>Access health and safety information and resources.</p>
+        </div>
+      </a>
 
-        <a class="card" href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=1fP6u4_WPkmZeqBAdAbevdf7YeGJ-G9GuKROwtiwhJlUQTFQN1VTVU5LR04xUzU2SjhPVzhUV1hGWS4u" target="_blank" rel="noopener noreferrer">
-          <div class="card-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24">
-              <rect x="3" y="5" width="18" height="16" rx="2"/>
-              <path d="M16 3v4M8 3v4M3 10h18M8 14h3M8 17h7"/>
-            </svg>
-          </div>
-          <div class="card-text">
-            <h2>Time-Off Request</h2>
-            <p>Submit a time-off request for manager approval</p>
-            <span class="card-arrow">OPEN RESOURCE →</span>
-          </div>
-        </a>
+      <!-- Time-Off Request -->
+      <a class="tile" href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=1fP6u4_WPkmZeqBAdAbevdf7YeGJ-G9GuKROwtiwhJlUQTFQN1VTVU5LR04xUzU2SjhPVzhUV1hGWS4u" target="_blank" rel="noopener">
+        <div class="tile-icon">
+          <svg viewBox="0 0 24 24">
+            <rect x="3" y="4" width="18" height="17" rx="2"/>
+            <path d="M16 2v4M8 2v4M3 10h18M12 14v4M10 16h4"/>
+          </svg>
+        </div>
+        <div class="tile-content">
+          <h3>Time-Off Request</h3>
+          <p>Submit a time-off request for manager approval.</p>
+        </div>
+      </a>
 
-      </div>
-    </section>
+      <!-- Sick Line -->
+      <a class="tile" href="tel:5068473202">
+        <div class="tile-icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2
+            19.79 19.79 0 0 1-8.63-3.07
+            19.5 19.5 0 0 1-6-6
+            A19.79 19.79 0 0 1 2.12 4.18
+            2 2 0 0 1 4.11 2h3
+            a2 2 0 0 1 2 1.72
+            c.12.96.36 1.9.7 2.79
+            a2 2 0 0 1-.45 2.11L8.09 9.91
+            a16 16 0 0 0 6 6l1.27-1.27
+            a2 2 0 0 1 2.11-.45
+            c.89.34 1.83.58 2.79.7
+            a2 2 0 0 1 1.74 2.03z"/>
+          </svg>
+        </div>
+        <div class="tile-content">
+          <h3>Sick Line</h3>
+          <p>Call to report an absence due to illness.</p>
+          <p class="extension">506-847-3202 · Press 333</p>
+        </div>
+      </a>
 
+    </div>
   </main>
 
   <footer>
-    <div class="footer-title">HOMESTAR GROUP</div>
-    <p>
-      <a href="mailto:homestar@homestarinc.ca">homestar@homestarinc.ca</a>
-    </p>
-    <p>Internal team resource</p>
+    Homestar Group · Employee Resources
   </footer>
 
 </body>
