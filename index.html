@@ -18,7 +18,9 @@
       --white: #fff;
     }
 
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
 
     body {
       margin: 0;
@@ -66,7 +68,9 @@
       padding: 0 25px;
     }
 
-    .page-heading { margin-bottom: 30px; }
+    .page-heading {
+      margin-bottom: 30px;
+    }
 
     .page-heading h1 {
       margin: 0 0 8px;
@@ -170,7 +174,9 @@
       line-height: 1.6;
     }
 
-    .user-details strong { color: var(--dark); }
+    .user-details strong {
+      color: var(--dark);
+    }
 
     button {
       background: var(--red);
@@ -183,7 +189,14 @@
       cursor: pointer;
     }
 
-    button:hover { background: #a91f1f; }
+    button:hover {
+      background: #a91f1f;
+    }
+
+    button:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
 
     #loginScreen {
       min-height: 75vh;
@@ -228,7 +241,9 @@
       overflow-wrap: anywhere;
     }
 
-    #appContent { display: none; }
+    #appContent {
+      display: none;
+    }
 
     footer {
       text-align: center;
@@ -239,18 +254,34 @@
     }
 
     @media (max-width: 650px) {
-      header { padding: 18px; }
-      .logo { width: 60px; }
-      .brand-name { font-size: 19px; }
+      header {
+        padding: 18px;
+      }
+
+      .logo {
+        width: 60px;
+      }
+
+      .brand-name {
+        font-size: 19px;
+      }
 
       main {
         margin: 30px auto;
         padding: 0 16px;
       }
 
-      .quick-access { grid-template-columns: 1fr; }
-      .page-heading h1 { font-size: 26px; }
-      .login-card { padding: 25px; }
+      .quick-access {
+        grid-template-columns: 1fr;
+      }
+
+      .page-heading h1 {
+        font-size: 26px;
+      }
+
+      .login-card {
+        padding: 25px;
+      }
     }
   </style>
 </head>
@@ -260,6 +291,7 @@
   <header>
     <div class="header-content">
       <img src="./HSG logo.png" alt="Homestar Group Logo" class="logo">
+
       <div>
         <div class="brand-name">HOMESTAR GROUP</div>
         <div class="brand-subtitle">Employee resources</div>
@@ -267,27 +299,41 @@
     </div>
   </header>
 
-  <!-- SIGN-IN SCREEN -->
+  <!-- MICROSOFT SIGN-IN SCREEN -->
   <section id="loginScreen">
     <div class="login-card">
       <h1>Welcome to Field Hub</h1>
-      <p>Sign in using your Homestar Microsoft 365 account to access employee resources.</p>
-      <button id="loginButton" onclick="signIn()">Sign in with Microsoft 365</button>
+
+      <p>
+        Sign in using your Homestar Microsoft 365 account
+        to access employee resources.
+      </p>
+
+      <button id="loginButton" onclick="signIn()">
+        Sign in with Microsoft 365
+      </button>
+
       <div id="loginError" role="alert"></div>
     </div>
   </section>
 
-  <!-- FIELD HUB -->
+  <!-- FIELD HUB CONTENT -->
   <div id="appContent">
 
     <div style="max-width:1100px;margin:25px auto 0;padding:0 25px;">
+
       <div class="user-bar">
+
         <div class="user-details">
           Signed in as:<br>
           <strong id="employeeName"></strong><br>
           <span id="employeeEmail"></span>
         </div>
-        <button onclick="signOut()">Sign out</button>
+
+        <button onclick="signOut()">
+          Sign out
+        </button>
+
       </div>
     </div>
 
@@ -302,7 +348,9 @@
 
       <div class="quick-access">
 
+        <!-- CREWS AND SCHEDULE -->
         <a class="tile" href="https://crews.sandboxerp.com/" target="_blank" rel="noopener">
+
           <div class="tile-icon">
             <svg viewBox="0 0 24 24">
               <rect x="3" y="4" width="18" height="17" rx="2"/>
@@ -310,13 +358,17 @@
               <path d="M8 14h3M8 17h3"/>
             </svg>
           </div>
+
           <div class="tile-content">
             <h3>Crews &amp; Schedule</h3>
             <p>View crew schedules and project assignments.</p>
           </div>
+
         </a>
 
+        <!-- FLHA -->
         <a class="tile" href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=1fP6u4_WPkmZeqBAdAbevdf7YeGJ-G9GuKROwtiwhJlURDZCUTREUkk4U1pLNTlCR1JaMVA3MENZQS4u" target="_blank" rel="noopener">
+
           <div class="tile-icon">
             <svg viewBox="0 0 24 24">
               <path d="M9 5H5a2 2 0 0 0-2 2v13h18V7a2 2 0 0 0-2-2h-4"/>
@@ -324,75 +376,97 @@
               <path d="m8 13 2 2 5-5"/>
             </svg>
           </div>
+
           <div class="tile-content">
             <h3>FLHA</h3>
             <p>Complete your Field Level Hazard Assessment.</p>
           </div>
+
         </a>
 
+        <!-- CHANGE ORDER -->
         <a class="tile" href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=1fP6u4_WPkmZeqBAdAbevdf7YeGJ-G9GuKROwtiwhJlUQ1pKRUlROVo1Q0FaWUJJQjZCMlY1NFRDVC4u" target="_blank" rel="noopener">
+
           <div class="tile-icon">
             <svg viewBox="0 0 24 24">
               <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
               <path d="M14 2v6h6M8 13h8M8 17h8"/>
             </svg>
           </div>
+
           <div class="tile-content">
             <h3>Change Order</h3>
             <p>Submit a change order request.</p>
           </div>
+
         </a>
 
+        <!-- EMPLOYEE PORTAL -->
         <a class="tile" href="https://homestarnb.sharepoint.com/sites/HomestarGroup" target="_blank" rel="noopener">
+
           <div class="tile-icon">
             <svg viewBox="0 0 24 24">
               <path d="M3 21h18M5 21V7l7-4 7 4v14"/>
               <path d="M9 21v-5h6v5M9 9h.01M15 9h.01M9 12h.01M15 12h.01"/>
             </svg>
           </div>
+
           <div class="tile-content">
             <h3>Employee Portal</h3>
             <p>Access company information and employee resources.</p>
           </div>
+
         </a>
 
+        <!-- HEALTH AND SAFETY -->
         <a class="tile" href="https://homestarnb.sharepoint.com/sites/HealthSafety" target="_blank" rel="noopener">
+
           <div class="tile-icon">
             <svg viewBox="0 0 24 24">
               <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/>
               <path d="M12 8v8M8 12h8"/>
             </svg>
           </div>
+
           <div class="tile-content">
             <h3>Health &amp; Safety Portal</h3>
             <p>Access health and safety information and resources.</p>
           </div>
+
         </a>
 
+        <!-- TIME OFF -->
         <a class="tile" href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=1fP6u4_WPkmZeqBAdAbevdf7YeGJ-G9GuKROwtiwhJlUQTFQN1VTVU5LR04xUzU2SjhPVzhUV1hGWS4u" target="_blank" rel="noopener">
+
           <div class="tile-icon">
             <svg viewBox="0 0 24 24">
               <rect x="3" y="4" width="18" height="17" rx="2"/>
               <path d="M16 2v4M8 2v4M3 10h18M12 14v4M10 16h4"/>
             </svg>
           </div>
+
           <div class="tile-content">
             <h3>Time-Off Request</h3>
             <p>Submit a time-off request for manager approval.</p>
           </div>
+
         </a>
 
+        <!-- SICK LINE -->
         <a class="tile" href="tel:5068473202">
+
           <div class="tile-icon">
             <svg viewBox="0 0 24 24">
               <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.79a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.89.34 1.83.58 2.79.7a2 2 0 0 1 1.74 2.03z"/>
             </svg>
           </div>
+
           <div class="tile-content">
             <h3>Sick Line</h3>
             <p>Call to report an absence due to illness.</p>
             <p class="extension">506-847-3202 · Press 333</p>
           </div>
+
         </a>
 
       </div>
@@ -404,6 +478,8 @@
   </footer>
 
   <script>
+    window.msalInstance = null;
+
     const msalConfig = {
       auth: {
         clientId: "6ce7ac20-8779-4e3b-84c3-66d2ba761fab",
@@ -416,74 +492,128 @@
       }
     };
 
-    const msalInstance = new msal.PublicClientApplication(msalConfig);
-
     async function initializeApp() {
+
       try {
-        const response = await msalInstance.handleRedirectPromise();
+
+        if (!window.msal) {
+          throw new Error(
+            "Microsoft sign-in library did not load. Check your internet connection and refresh."
+          );
+        }
+
+        window.msalInstance =
+          new window.msal.PublicClientApplication(msalConfig);
+
+        await window.msalInstance.initialize();
+
+        const response =
+          await window.msalInstance.handleRedirectPromise();
 
         if (response && response.account) {
-          msalInstance.setActiveAccount(response.account);
+          window.msalInstance.setActiveAccount(response.account);
         }
 
-        const accounts = msalInstance.getAllAccounts();
+        const accounts =
+          window.msalInstance.getAllAccounts();
 
         if (accounts.length > 0) {
-          msalInstance.setActiveAccount(accounts[0]);
+
+          window.msalInstance.setActiveAccount(accounts[0]);
+
           showFieldHub(accounts[0]);
+
         }
+
       } catch (error) {
-        showError("Sign-in initialization failed: " + error.message);
+
+        showError(
+          "Initialization failed: " + error.message
+        );
+
       }
     }
 
     async function signIn() {
-      const button = document.getElementById("loginButton");
+
+      const button =
+        document.getElementById("loginButton");
+
       button.disabled = true;
       button.textContent = "Signing in...";
 
       try {
-        const response = await msalInstance.loginPopup({
-          scopes: ["User.Read"],
-          prompt: "select_account"
-        });
 
-        msalInstance.setActiveAccount(response.account);
+        const response =
+          await window.msalInstance.loginPopup({
+            scopes: ["User.Read"],
+            prompt: "select_account"
+          });
+
+        window.msalInstance.setActiveAccount(
+          response.account
+        );
+
         showFieldHub(response.account);
 
       } catch (error) {
-        showError(error.message);
+
+        showError(
+          "Sign-in failed: " + error.message
+        );
+
       } finally {
+
         button.disabled = false;
-        button.textContent = "Sign in with Microsoft 365";
+        button.textContent =
+          "Sign in with Microsoft 365";
+
       }
     }
 
     function showFieldHub(account) {
-      document.getElementById("loginScreen").style.display = "none";
-      document.getElementById("appContent").style.display = "block";
+
+      document.getElementById("loginScreen").style.display =
+        "none";
+
+      document.getElementById("appContent").style.display =
+        "block";
 
       document.getElementById("employeeName").textContent =
         account.name || "Homestar Employee";
 
       document.getElementById("employeeEmail").textContent =
         account.username || "";
+
     }
 
     async function signOut() {
-      const account = msalInstance.getActiveAccount();
 
-      await msalInstance.logoutPopup({
-        account: account,
-        postLogoutRedirectUri: "https://janvi-homestar.github.io/Homestar-Field/"
-      });
+      try {
 
-      document.getElementById("appContent").style.display = "none";
-      document.getElementById("loginScreen").style.display = "flex";
+        const account =
+          window.msalInstance.getActiveAccount();
+
+        await window.msalInstance.logoutPopup({
+          account: account,
+          postLogoutRedirectUri:
+            "https://janvi-homestar.github.io/Homestar-Field/"
+        });
+
+      } catch (error) {
+
+        showError(
+          "Sign-out failed: " + error.message
+        );
+
+      }
     }
 
     function showError(message) {
-      document.getElementById("loginError").textContent = message;
+
+      document.getElementById("loginError").textContent =
+        message;
+
     }
 
     initializeApp();
