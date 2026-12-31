@@ -1,15 +1,17 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#D21F2B">
+  <meta name="theme-color" content="#c62828">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Field Hub">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=4">
+  <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png?v=4">
+  <link rel="manifest" href="./manifest.json?v=4">
   <title>Homestar Group | Field Hub</title>
-
-  <!-- Homestar Field Hub app icons -->
-  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=3">
-  <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png?v=3">
-  <link rel="manifest" href="./manifest.json?v=3">
 
   <!-- Microsoft Authentication Library -->
   <script
@@ -47,9 +49,12 @@
       overflow-x: hidden;
     }
 
-    button, a {
+    button,
+    a {
       touch-action: manipulation;
     }
+
+    /* HEADER */
 
     header {
       background: var(--black);
@@ -84,6 +89,8 @@
       font-size: 13px;
       margin-top: 5px;
     }
+
+    /* LOGIN */
 
     #loginScreen {
       min-height: 75vh;
@@ -152,6 +159,8 @@
       line-height: 1.5;
     }
 
+    /* USER BAR */
+
     #appContent {
       display: none;
     }
@@ -185,6 +194,8 @@
       color: var(--dark);
     }
 
+    /* MAIN CONTENT */
+
     main {
       max-width: 1100px;
       margin: 35px auto 45px;
@@ -213,6 +224,8 @@
       margin-bottom: 18px;
       font-weight: bold;
     }
+
+    /* RESPONSIVE TILE GRID */
 
     .quick-access {
       display: grid;
@@ -290,6 +303,8 @@
       margin-top: 4px;
     }
 
+    /* FOOTER */
+
     footer {
       text-align: center;
       padding: 25px 15px;
@@ -298,6 +313,8 @@
       font-size: 12px;
       margin-top: 35px;
     }
+
+    /* TABLETS */
 
     @media (max-width: 900px) {
       .quick-access {
@@ -310,11 +327,14 @@
         gap: 13px;
       }
 
-      .user-container, main {
+      .user-container,
+      main {
         padding-left: 20px;
         padding-right: 20px;
       }
     }
+
+    /* PHONES */
 
     @media (max-width: 650px) {
       header {
@@ -407,6 +427,8 @@
       }
     }
 
+    /* VERY SMALL PHONES */
+
     @media (max-width: 360px) {
       .brand-name {
         font-size: 17px;
@@ -435,6 +457,8 @@
       }
     }
 
+    /* LANDSCAPE PHONES */
+
     @media (max-height: 500px) and (orientation: landscape) {
       #loginScreen {
         min-height: auto;
@@ -447,8 +471,12 @@
       }
     }
 
+    /* ACCESSIBILITY */
+
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
+      *,
+      *::before,
+      *::after {
         scroll-behavior: auto !important;
         transition-duration: 0.01ms !important;
       }
@@ -486,7 +514,10 @@
         to access employee resources.
       </p>
 
-      <button id="loginButton" onclick="signIn()" disabled>
+      <button
+        id="loginButton"
+        onclick="signIn()"
+        disabled>
         Loading Microsoft sign-in...
       </button>
 
@@ -499,6 +530,7 @@
   <div id="appContent">
 
     <div class="user-container">
+
       <div class="user-bar">
 
         <div class="user-details">
@@ -507,9 +539,12 @@
           <span id="employeeEmail"></span>
         </div>
 
-        <button onclick="signOut()">Sign out</button>
+        <button onclick="signOut()">
+          Sign out
+        </button>
 
       </div>
+
     </div>
 
     <main>
@@ -541,6 +576,7 @@
             <h3>Crews &amp; Schedule</h3>
             <p>View crew schedules and project assignments.</p>
           </div>
+
         </a>
 
         <!-- FLHA -->
@@ -561,6 +597,7 @@
             <h3>FLHA</h3>
             <p>Complete your Field Level Hazard Assessment.</p>
           </div>
+
         </a>
 
         <!-- CHANGE ORDER -->
@@ -580,6 +617,7 @@
             <h3>Change Order</h3>
             <p>Submit a change order request.</p>
           </div>
+
         </a>
 
         <!-- EMPLOYEE PORTAL -->
@@ -599,6 +637,7 @@
             <h3>Employee Portal</h3>
             <p>Access company information and employee resources.</p>
           </div>
+
         </a>
 
         <!-- HEALTH AND SAFETY -->
@@ -618,6 +657,7 @@
             <h3>Health &amp; Safety Portal</h3>
             <p>Access health and safety information and resources.</p>
           </div>
+
         </a>
 
         <!-- TIME OFF -->
@@ -637,6 +677,7 @@
             <h3>Time-Off Request</h3>
             <p>Submit a time-off request for manager approval.</p>
           </div>
+
         </a>
 
         <!-- SICK LINE -->
@@ -653,9 +694,11 @@
             <p>Call to report an absence due to illness.</p>
             <p class="extension">506-847-3202 · Press 333</p>
           </div>
+
         </a>
 
       </div>
+
     </main>
   </div>
 
@@ -685,11 +728,14 @@
     // INITIALIZE
 
     async function initializeApp() {
+
       const button = document.getElementById("loginButton");
 
       try {
+
         if (!window.msal ||
             typeof window.msal.PublicClientApplication !== "function") {
+
           throw new Error(
             "Microsoft sign-in library could not load. Check your internet connection and refresh."
           );
@@ -698,6 +744,8 @@
         msalInstance =
           new window.msal.PublicClientApplication(msalConfig);
 
+        // Process Microsoft redirect response.
+
         const response =
           await msalInstance.handleRedirectPromise();
 
@@ -705,10 +753,14 @@
           msalInstance.setActiveAccount(response.account);
         }
 
+        // Restore an existing account if available.
+
         const accounts = msalInstance.getAllAccounts();
 
         if (accounts.length > 0) {
+
           msalInstance.setActiveAccount(accounts[0]);
+
           showFieldHub(accounts[0]);
         }
 
@@ -718,9 +770,12 @@
         button.textContent = "Sign in with Microsoft 365";
 
       } catch (error) {
+
         console.error("Initialization error:", error);
 
-        showError("Initialization failed: " + error.message);
+        showError(
+          "Initialization failed: " + error.message
+        );
 
         button.disabled = true;
         button.textContent = "Sign-in unavailable";
@@ -728,30 +783,39 @@
     }
 
     // MICROSOFT SIGN-IN
+    // Redirect authentication supports mobile and desktop browsers.
 
     async function signIn() {
+
       if (!msalReady || !msalInstance) {
+
         showError(
           "Microsoft sign-in is still loading. Refresh the page and try again."
         );
+
         return;
       }
 
-      const button = document.getElementById("loginButton");
+      const button =
+        document.getElementById("loginButton");
 
       button.disabled = true;
       button.textContent = "Redirecting to Microsoft...";
 
       try {
+
         await msalInstance.loginRedirect({
           scopes: ["User.Read"],
           prompt: "select_account"
         });
 
       } catch (error) {
+
         console.error("Sign-in error:", error);
 
-        showError("Sign-in failed: " + error.message);
+        showError(
+          "Sign-in failed: " + error.message
+        );
 
         button.disabled = false;
         button.textContent = "Sign in with Microsoft 365";
@@ -761,8 +825,12 @@
     // SHOW FIELD HUB
 
     function showFieldHub(account) {
-      document.getElementById("loginScreen").style.display = "none";
-      document.getElementById("appContent").style.display = "block";
+
+      document.getElementById("loginScreen").style.display =
+        "none";
+
+      document.getElementById("appContent").style.display =
+        "block";
 
       document.getElementById("employeeName").textContent =
         account.name || "Homestar Employee";
@@ -774,10 +842,15 @@
     // SIGN OUT
 
     async function signOut() {
-      if (!msalInstance) return;
+
+      if (!msalInstance) {
+        return;
+      }
 
       try {
-        const account = msalInstance.getActiveAccount();
+
+        const account =
+          msalInstance.getActiveAccount();
 
         await msalInstance.logoutRedirect({
           account: account,
@@ -786,20 +859,45 @@
         });
 
       } catch (error) {
+
         console.error("Sign-out error:", error);
-        showError("Sign-out failed: " + error.message);
+
+        showError(
+          "Sign-out failed: " + error.message
+        );
       }
     }
 
     // ERROR DISPLAY
 
     function showError(message) {
-      document.getElementById("loginError").textContent = message;
+
+      document.getElementById("loginError").textContent =
+        message;
     }
 
     // START APPLICATION
 
     initializeApp();
+
+  </script>
+
+  <!-- KEEP INSTALLED FIELD HUB PAGES UP TO DATE -->
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", async () => {
+        try {
+          const registration = await navigator.serviceWorker.register("./sw.js?v=4", {
+            scope: "./"
+          });
+
+          await registration.update();
+
+        } catch (error) {
+          console.error("Field Hub update check failed:", error);
+        }
+      });
+    }
   </script>
 
 </body>
