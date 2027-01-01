@@ -1,5 +1,4 @@
-
-const CACHE_NAME = "homestar-field-hub-v4";
+const CACHE_NAME = "homestar-field-hub-v5";
 
 const APP_SHELL = [
   "./",
